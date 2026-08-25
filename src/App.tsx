@@ -22,25 +22,86 @@ import { FaqPage } from './pages/FaqPage';
 import { ContactPage } from './pages/ContactPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
+// Helper to extract clean route path from current window location
+function getInitialRoute(): string {
+  if (typeof window === 'undefined') return '/';
+
+  // 1. Check for query parameter redirect (e.g. ?p=/productos or ?path=/productos)
+  const urlParams = new URLSearchParams(window.location.search);
+  const redirectParam = urlParams.get('p') || urlParams.get('path');
+  if (redirectParam) {
+    return redirectParam.startsWith('/') ? redirectParam : `/${redirectParam}`;
+  }
+
+  // 2. Check for hash route (e.g. #/productos or #productos)
+  if (window.location.hash) {
+    const rawHash = window.location.hash.replace(/^#\/?/, '/');
+    if (rawHash && rawHash !== '/') {
+      return rawHash.startsWith('/') ? rawHash : `/${rawHash}`;
+    }
+  }
+
+  // 3. Standard pathname
+  const pathname = window.location.pathname;
+  if (pathname && pathname !== '' && pathname !== '/index.html') {
+    return pathname;
+  }
+
+  // 4. Session recovery fallback if available
+  try {
+    const saved = sessionStorage.getItem('hgw_active_route');
+    if (saved && saved !== '/' && saved !== '/index.html') {
+      return saved;
+    }
+  } catch {
+    // Ignore storage restrictions
+  }
+
+  return '/';
+}
+
 export default function App() {
-  const [currentPath, setCurrentPath] = useState<string>(() => window.location.pathname || '/');
+  const [currentPath, setCurrentPath] = useState<string>(getInitialRoute);
   const [tutorialModalOpen, setTutorialModalOpen] = useState<boolean>(false);
   const [selectedProductName, setSelectedProductName] = useState<string | undefined>(undefined);
   const [playingVideo, setPlayingVideo] = useState<VideoItem | null>(null);
 
-  // Sync state with browser navigation history
+  // Sync state with browser navigation history & hash changes
   useEffect(() => {
-    const handlePopState = () => {
-      setCurrentPath(window.location.pathname || '/');
+    const handleLocationChange = () => {
+      const route = getInitialRoute();
+      setCurrentPath(route);
     };
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
+
+    window.addEventListener('popstate', handleLocationChange);
+    window.addEventListener('hashchange', handleLocationChange);
+    
+    // Also save current path to session storage
+    try {
+      if (currentPath && currentPath !== '/index.html') {
+        sessionStorage.setItem('hgw_active_route', currentPath);
+      }
+    } catch {
+      // Ignore storage restrictions
+    }
+
+    return () => {
+      window.removeEventListener('popstate', handleLocationChange);
+      window.removeEventListener('hashchange', handleLocationChange);
+    };
+  }, [currentPath]);
 
   const navigate = (path: string) => {
-    if (path !== currentPath) {
-      window.history.pushState({}, '', path);
-      setCurrentPath(path);
+    const cleanPath = path.startsWith('/') ? path : `/${path}`;
+    if (cleanPath !== currentPath) {
+      try {
+        window.history.pushState({}, '', cleanPath);
+        sessionStorage.setItem('hgw_active_route', cleanPath);
+      } catch {
+        // Fallback for strict iframe environments
+        window.location.hash = cleanPath;
+      }
+      setCurrentPath(cleanPath);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
