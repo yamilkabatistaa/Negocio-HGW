@@ -78,3 +78,17 @@ export interface FAQItem {
   answer: string;
   category: 'compra' | 'registro' | 'productos' | 'bonos' | 'sistema' | 'membresias';
 }
+
+export interface OfficeLocation {
+  id: string;
+  country: string;
+  flag: string;
+  city: string;
+  name: string;
+  address: string;
+  hours: string;
+  phone: string;
+  imageUrl: string;
+  fallbackImageUrl?: string;
+  isHeadquarter?: boolean;
+}
