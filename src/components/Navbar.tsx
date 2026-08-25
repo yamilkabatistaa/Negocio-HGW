@@ -33,19 +33,16 @@ export function Navbar({ currentPath, onNavigate, onOpenTutorial }: NavbarProps)
   const navLinks = [
     { name: 'Inicio', path: '/' },
     { name: 'Productos', path: '/productos' },
-    { name: 'Categorías', path: '/categorias' },
     { name: 'Cómo Comprar', path: '/como-comprar' },
-    { name: 'Videos Educativos', path: '/videos' },
-    { name: 'Bonos y Plan', path: '/bonos' },
-    { name: 'Sistema', path: '/sistema' },
+    { name: 'Bonos y Ganancias', path: '/bonos' },
+    { name: 'Oficina Virtual y Videos', path: '/sistema' },
+    { name: 'Oficinas y Contacto', path: '/contacto' },
   ];
 
   const moreLinks = [
-    { name: 'Sobre HGW Corporativo', path: '/sobre-hgw', icon: Info },
+    { name: 'Sobre HGW y Fundadores', path: '/sobre-hgw', icon: Info },
     { name: 'Ciencia e Ingredientes', path: '/ciencia', icon: BookOpen },
-    { name: 'Registro de Afiliados', path: '/registro', icon: UserCheck },
     { name: 'Preguntas Frecuentes', path: '/preguntas-frecuentes', icon: HelpCircle },
-    { name: 'Contacto y Asesoría', path: '/contacto', icon: Phone },
   ];
 
   const handleLinkClick = (path: string) => {

@@ -460,15 +460,23 @@ export function HomePage({ onNavigate, onOpenTutorial, onPlayVideo }: HomePagePr
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {/* Dra. Deming Li */}
             <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-5 items-center sm:items-start text-center sm:text-left">
-              <div className="w-20 h-20 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-800 shrink-0 font-display font-black text-2xl shadow-inner">
-                DL
+              <div className="w-24 h-24 rounded-2xl overflow-hidden bg-emerald-50 border-2 border-emerald-500/20 shrink-0 shadow-sm">
+                <img
+                  src={APP_CONFIG.leaders.demingLi.imageUrl}
+                  alt={APP_CONFIG.leaders.demingLi.name}
+                  className="w-full h-full object-cover object-top"
+                  referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).src = APP_CONFIG.leaders.demingLi.fallbackUrl || '';
+                  }}
+                />
               </div>
               <div className="space-y-1">
                 <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider">
                   Presidente Global
                 </span>
                 <h3 className="text-lg font-bold text-slate-900 font-display">
-                  Dra. Deming Li
+                  {APP_CONFIG.leaders.demingLi.name}
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Doctorado en Biología por la Universidad Cornell y la Universidad de Wisconsin, EE.UU. Investigadora del Instituto de Michigan y miembro directivo de la North American Blueberry Association.
@@ -478,21 +486,48 @@ export function HomePage({ onNavigate, onOpenTutorial, onPlayVideo }: HomePagePr
 
             {/* Mr. Peter Li */}
             <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-5 items-center sm:items-start text-center sm:text-left">
-              <div className="w-20 h-20 rounded-2xl bg-teal-100 flex items-center justify-center text-teal-800 shrink-0 font-display font-black text-2xl shadow-inner">
-                PL
+              <div className="w-24 h-24 rounded-2xl overflow-hidden bg-teal-50 border-2 border-teal-500/20 shrink-0 shadow-sm">
+                <img
+                  src={APP_CONFIG.leaders.peterLi.imageUrl}
+                  alt={APP_CONFIG.leaders.peterLi.name}
+                  className="w-full h-full object-cover object-top"
+                  referrerPolicy="no-referrer"
+                />
               </div>
               <div className="space-y-1">
                 <span className="text-[11px] font-bold text-teal-700 uppercase tracking-wider">
                   CEO Región Latinoamérica
                 </span>
                 <h3 className="text-lg font-bold text-slate-900 font-display">
-                  Mr. Peter Li
+                  {APP_CONFIG.leaders.peterLi.name}
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Vicepresidente Global de Green World Group con más de 18 años de experiencia en mercadeo de red y expansión en América Latina. Egresado en Ciencias Políticas y Derecho.
                 </p>
               </div>
             </div>
+          </div>
+
+          {/* Quick Physical Offices Banner */}
+          <div className="mt-12 bg-white rounded-2xl p-6 border border-emerald-200/80 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="space-y-1 text-center md:text-left">
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                Presencia Física en Latinoamérica
+              </span>
+              <h4 className="text-lg font-bold text-slate-900 font-display">
+                Sedes y Oficinas Oficiales HGW
+              </h4>
+              <p className="text-xs text-slate-600 max-w-xl">
+                Contamos con sedes en <strong>Panamá (Plaza Edison)</strong>, <strong>Colombia (Bogotá)</strong>, <strong>Perú (Lima)</strong>, <strong>Ecuador (Quito)</strong>, <strong>Bolivia (Santa Cruz)</strong>, <strong>México</strong>, <strong>Rep. Dominicana</strong> y <strong>Guatemala</strong>.
+              </p>
+            </div>
+
+            <button
+              onClick={() => onNavigate('/contacto')}
+              className="shrink-0 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow transition"
+            >
+              Ver Direcciones y Horarios
+            </button>
           </div>
         </div>
       </section>

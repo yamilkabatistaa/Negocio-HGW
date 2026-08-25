@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Product } from '../types';
 import { Sparkles, Eye, ShieldCheck, Tag, ArrowRight } from 'lucide-react';
+import { getProductImageUrl } from '../data/driveImages';
 
 interface ProductCardProps {
   key?: React.Key;
@@ -11,6 +12,7 @@ interface ProductCardProps {
 
 export function ProductCard({ product, onNavigate, onOpenTutorial }: ProductCardProps) {
   const [imageError, setImageError] = useState(false);
+  const resolvedImageUrl = getProductImageUrl(product.slug, product.imageUrl);
 
   return (
     <div
@@ -36,12 +38,21 @@ export function ProductCard({ product, onNavigate, onOpenTutorial }: ProductCard
         onClick={() => onNavigate(`/productos/${product.slug}`)}
         className="relative w-full pt-[80%] bg-gradient-to-br from-slate-50 to-emerald-50/40 cursor-pointer overflow-hidden flex items-center justify-center"
       >
-        {!imageError && product.imageUrl ? (
+        {!imageError && resolvedImageUrl ? (
           <img
-            src={product.imageUrl}
+            src={resolvedImageUrl}
             alt={product.name}
             loading="lazy"
-            onError={() => setImageError(true)}
+            referrerPolicy="no-referrer"
+            onError={() => {
+              if (resolvedImageUrl !== product.imageUrl && product.imageUrl) {
+                // Try original fallback
+                (document.getElementById(`img-${product.id}`) as HTMLImageElement)?.setAttribute('src', product.imageUrl);
+              } else {
+                setImageError(true);
+              }
+            }}
+            id={`img-${product.id}`}
             className="absolute inset-0 w-full h-full object-contain p-6 group-hover:scale-108 transition-transform duration-500"
           />
         ) : (

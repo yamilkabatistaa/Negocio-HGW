@@ -75,67 +75,120 @@ export function AboutPage({ onNavigate, onOpenTutorial }: AboutPageProps) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Dra. Deming Li */}
-          <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-md space-y-4">
-            <div className="flex items-center gap-4">
-              <div className="w-16 h-16 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-800 font-black text-xl font-display shadow-inner">
-                DL
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md space-y-4 flex flex-col justify-between">
+            <div className="space-y-4">
+              <div className="w-24 h-24 rounded-2xl overflow-hidden bg-emerald-50 border-2 border-emerald-500/20 shadow-sm mx-auto sm:mx-0">
+                <img
+                  src={APP_CONFIG.leaders.demingLi.imageUrl}
+                  alt={APP_CONFIG.leaders.demingLi.name}
+                  className="w-full h-full object-cover object-top"
+                  referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).src = APP_CONFIG.leaders.demingLi.fallbackUrl || '';
+                  }}
+                />
               </div>
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
                   Presidente de Green World Group
                 </span>
                 <h3 className="text-xl font-bold text-slate-900 font-display">
-                  Dra. Deming Li
+                  {APP_CONFIG.leaders.demingLi.name}
                 </h3>
               </div>
+
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Doctorado en Biología por la Universidad Cornell y la Universidad de Wisconsin, EE.UU. Investigadora en el Instituto de Michigan y miembro de la junta directiva de la North American Blueberry Association.
+              </p>
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Científica con Doctorado en Biología por la prestigiosa Universidad Cornell y la Universidad de Wisconsin, Estados Unidos. Ha sido investigadora en el Instituto de Michigan y miembro de la junta directiva de la North American Blueberry Association.
-            </p>
-
-            <div className="pt-2 border-t border-slate-100 space-y-1 text-xs text-slate-700">
+            <div className="pt-3 border-t border-slate-100 space-y-1.5 text-xs text-slate-700">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                <span>Pionera en biotecnología aplicada a extractos de arándanos.</span>
+                <span>Biotecnología en extractos de arándanos.</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                <span>Líder de laboratorios con estándares de grado farmacéutico.</span>
+                <span>Estándares de grado farmacéutico internacional.</span>
               </div>
             </div>
           </div>
 
           {/* Mr. Peter Li */}
-          <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-md space-y-4">
-            <div className="flex items-center gap-4">
-              <div className="w-16 h-16 rounded-2xl bg-teal-100 flex items-center justify-center text-teal-800 font-black text-xl font-display shadow-inner">
-                PL
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md space-y-4 flex flex-col justify-between">
+            <div className="space-y-4">
+              <div className="w-24 h-24 rounded-2xl overflow-hidden bg-teal-50 border-2 border-teal-500/20 shadow-sm mx-auto sm:mx-0">
+                <img
+                  src={APP_CONFIG.leaders.peterLi.imageUrl}
+                  alt={APP_CONFIG.leaders.peterLi.name}
+                  className="w-full h-full object-cover object-top"
+                  referrerPolicy="no-referrer"
+                />
               </div>
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
                   CEO Región Latinoamérica
                 </span>
                 <h3 className="text-xl font-bold text-slate-900 font-display">
-                  Mr. Peter Li
+                  {APP_CONFIG.leaders.peterLi.name}
                 </h3>
               </div>
+
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Vicepresidente Global de Green World Group con más de 18 años de experiencia en Network Marketing. Egresado en Ciencias Políticas y Derecho por la Universidad de Pekín, liderando la expansión hispana.
+              </p>
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Vicepresidente Global de Green World Group con más de 18 años de experiencia en la industria del Network Marketing. Egresado en Ciencias Políticas y Derecho por la Universidad de Pekín, ha liderado la apertura de operaciones en Panamá, Colombia, México, Bolivia, Ecuador y Perú.
-            </p>
-
-            <div className="pt-2 border-t border-slate-100 space-y-1 text-xs text-slate-700">
+            <div className="pt-3 border-t border-slate-100 space-y-1.5 text-xs text-slate-700">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-teal-600 shrink-0" />
-                <span>Arquitecto de la expansión hispanohablante de HGW.</span>
+                <span>Expansión internacional en más de 12 países latinos.</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-teal-600 shrink-0" />
-                <span>Impulsor del modelo colaborativo de Ganancia Mutua.</span>
+                <span>Impulsor del modelo de Ganancia Mutua.</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Yamilka Batista */}
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md space-y-4 flex flex-col justify-between">
+            <div className="space-y-4">
+              <div className="w-24 h-24 rounded-2xl overflow-hidden bg-emerald-50 border-2 border-emerald-500/20 shadow-sm mx-auto sm:mx-0">
+                <img
+                  src={APP_CONFIG.leaders.yamilkaBatista.imageUrl}
+                  alt={APP_CONFIG.leaders.yamilkaBatista.name}
+                  className="w-full h-full object-cover object-top"
+                  referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).src = APP_CONFIG.leaders.yamilkaBatista.fallbackUrl || '';
+                  }}
+                />
+              </div>
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+                  Distribuidora & Patrocinadora Oficial
+                </span>
+                <h3 className="text-xl font-bold text-slate-900 font-display">
+                  {APP_CONFIG.leaders.yamilkaBatista.name}
+                </h3>
+              </div>
+
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Líder y Networker Digital con amplia trayectoria asesorando a socios y clientes en Panamá, Colombia, México, Perú y el Caribe para construir negocios sostenibles y rentables.
+              </p>
+            </div>
+
+            <div className="pt-3 border-t border-slate-100 space-y-1.5 text-xs text-slate-700">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                <span>Código Oficial: <strong>{APP_CONFIG.sponsorCode}</strong></span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                <span>Soporte personalizado por WhatsApp y zoom.</span>
               </div>
             </div>
           </div>

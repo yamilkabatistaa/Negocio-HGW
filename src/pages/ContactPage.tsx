@@ -282,6 +282,76 @@ export function ContactPage() {
           )}
         </div>
       </div>
+
+      {/* Official Physical Offices Section */}
+      <div className="space-y-6 pt-6">
+        <div className="text-center max-w-2xl mx-auto space-y-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold uppercase tracking-wider">
+            <MapPin className="w-3.5 h-3.5" />
+            Presencia Corporativa Internacional
+          </div>
+          <h2 className="text-2xl sm:text-4xl font-bold font-display text-slate-900">
+            Direcciones y Oficinas Oficiales HGW
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600">
+            Sedes físicas autorizadas para registro de socios, atención presencial y retiro directo de pedidos en Latinoamérica.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {APP_CONFIG.offices.map((office) => (
+            <div
+              key={office.country}
+              className={`bg-white rounded-2xl p-6 border transition shadow-sm hover:shadow-md flex flex-col justify-between ${
+                office.isHeadquarter ? 'border-emerald-500 ring-2 ring-emerald-500/20' : 'border-slate-200'
+              }`}
+            >
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="text-2xl">{office.flag}</span>
+                    <span className="font-bold text-slate-900 text-base">{office.country}</span>
+                  </div>
+                  {office.isHeadquarter && (
+                    <span className="px-2 py-0.5 bg-emerald-600 text-white text-[10px] font-bold rounded-md uppercase">
+                      Sede Central
+                    </span>
+                  )}
+                </div>
+
+                <div>
+                  <h4 className="font-bold text-xs text-slate-800">{office.name}</h4>
+                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                    <strong>Dirección:</strong> {office.address}
+                  </p>
+                </div>
+
+                <div className="text-[11px] text-slate-500 space-y-1 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                  <p>
+                    <strong>Horario:</strong> {office.hours}
+                  </p>
+                  <p>
+                    <strong>Entrega:</strong> {office.delivery}
+                  </p>
+                </div>
+              </div>
+
+              <div className="pt-4 mt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+                <span className="text-slate-500">{office.city}</span>
+                <a
+                  href={APP_CONFIG.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-emerald-700 hover:text-emerald-900 font-bold flex items-center gap-1"
+                >
+                  <span>Coordinar Retiro</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

@@ -18,6 +18,7 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import { APP_CONFIG } from '../data/config';
+import { getProductImageUrl } from '../data/driveImages';
 
 interface ProductDetailPageProps {
   slug: string;
@@ -35,6 +36,7 @@ export function ProductDetailPage({
   const [imageError, setImageError] = useState(false);
 
   const product = PRODUCTS.find((p) => p.slug === slug) || PRODUCTS[0];
+  const resolvedImageUrl = getProductImageUrl(product.slug, product.imageUrl);
 
   const relatedProducts = PRODUCTS.filter(
     (p) => p.categorySlug === product.categorySlug && p.slug !== product.slug
@@ -74,11 +76,19 @@ export function ProductDetailPage({
         {/* Left Column: Image & Media */}
         <div className="lg:col-span-5 space-y-6">
           <div className="relative aspect-square w-full bg-gradient-to-br from-slate-50 to-emerald-50/50 rounded-3xl border border-slate-200 p-8 flex items-center justify-center overflow-hidden shadow-sm">
-            {!imageError && product.imageUrl ? (
+            {!imageError && resolvedImageUrl ? (
               <img
-                src={product.imageUrl}
+                src={resolvedImageUrl}
                 alt={product.name}
-                onError={() => setImageError(true)}
+                referrerPolicy="no-referrer"
+                onError={() => {
+                  if (resolvedImageUrl !== product.imageUrl && product.imageUrl) {
+                    (document.getElementById(`detail-img-${product.id}`) as HTMLImageElement)?.setAttribute('src', product.imageUrl);
+                  } else {
+                    setImageError(true);
+                  }
+                }}
+                id={`detail-img-${product.id}`}
                 className="w-full h-full object-contain hover:scale-105 transition-transform duration-500"
               />
             ) : (
