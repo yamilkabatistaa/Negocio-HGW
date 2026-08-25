@@ -1,0 +1,6 @@
+{
+  "name": "HGW Latinoamérica e Hispanoamérica",
+  "description": "Plataforma informativa, catálogo de productos de bienestar y sistema educativo para distribuidores y clientes de HGW en Latinoamérica e Hispanoamérica.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
